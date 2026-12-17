@@ -1,0 +1,45 @@
+{
+  "appId": "xyz.mikeconaway.longhand",
+  "productName": "Longhand",
+  "electronVersion": "33.4.11",
+  "directories": {
+    "app": "dist/app",
+    "output": "dist/setup",
+    "buildResources": "desktop/build"
+  },
+  "files": [
+    "**/*"
+  ],
+  "asar": true,
+  "compression": "maximum",
+  "afterPack": "desktop/afterPack.cjs",
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "desktop/build/icon.ico",
+    "signAndEditExecutable": false
+  },
+  "portable": {
+    "artifactName": "Longhand.exe"
+  },
+  "publish": null,
+  "nsis": {
+    "oneClick": true,
+    "perMachine": false,
+    "createDesktopShortcut": "always",
+    "createStartMenuShortcut": true,
+    "shortcutName": "Longhand",
+    "runAfterFinish": true,
+    "artifactName": "Longhand Setup.exe",
+    "uninstallDisplayName": "Longhand",
+    "installerIcon": "desktop/build/icon.ico",
+    "uninstallerIcon": "desktop/build/icon.ico",
+    "deleteAppDataOnUninstall": false
+  }
+}

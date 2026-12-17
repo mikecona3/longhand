@@ -1,0 +1,13 @@
+{
+  "appId": "xyz.mikeconaway.longhand",
+  "productName": "Longhand",
+  "electronVersion": "33.4.11",
+  "directories": { "app": "dist/app", "output": "dist/win", "buildResources": "desktop/build" },
+  "files": ["**/*"],
+  "asar": true,
+  "compression": "normal",
+  "afterPack": "desktop/afterPack.cjs",
+  "win": { "target": [{ "target": "portable", "arch": ["x64"] }], "icon": "desktop/build/icon.ico", "signAndEditExecutable": false },
+  "portable": { "artifactName": "Longhand.exe" },
+  "publish": null
+}

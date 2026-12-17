@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test/downloads/
+test/out/
+test/*.png
+test/*.pdf
+test/*.json
+!test/pic.png
+.DS_Store

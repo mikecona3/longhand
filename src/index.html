@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longhand</title>
+<meta name="claude:search" content="Longhand is a word processor for writing, editing and saving documents. It shows white pages on a desk-mat workspace with a menu bar, formatting toolbar, ruler and status bar, and it opens and saves Word .docx files. Similar to Microsoft Word or Google Docs: fonts, headings, lists, tables, images, headers and footers, find and replace, page setup and printing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*__CSS__*/
+</style>
+<style id="doccss"></style>
+<style id="pgcss"></style>
+<style id="printcss"></style>
+</head>
+<body>
+<div id="app">
+  <header id="titlebar">
+    <span class="mark">Longhand</span>
+    <input id="title" type="text" aria-label="Document name" value="Untitled document" spellcheck="false" autocomplete="off">
+    <div id="savestate"><i></i><span>Not saved to a file yet</span></div>
+    <span class="spacer"></span>
+    <button class="btn" id="btn-install" hidden>Install as app</button>
+    <button class="btn" id="btn-open">Open</button>
+    <button class="btn primary" id="btn-save">Save</button>
+    <claude-share></claude-share>
+  </header>
+  <nav id="menubar" aria-label="Menus"></nav>
+  <div id="toolbar" role="toolbar" aria-label="Formatting"></div>
+  <main id="workspace">
+    <aside id="outline" hidden aria-label="Outline"></aside>
+    <div id="stage">
+      <div id="ruler"></div>
+      <div id="zoomwrap">
+        <div id="sheet">
+          <div id="pages"></div>
+          <div id="doc" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Document"></div>
+          <div id="overlay"></div>
+          <div id="imgbox"><em></em><b></b></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="statusbar">
+    <span id="st-page">Page 1 of 1</span>
+    <span id="st-words">0 words</span>
+    <span id="st-env" class="hide-s"></span>
+    <span class="spacer"></span>
+    <span class="z">
+      <button class="ib" id="z-out" aria-label="Zoom out"></button>
+      <button id="zval" aria-label="Zoom level">100%</button>
+      <button class="ib" id="z-in" aria-label="Zoom in"></button>
+    </span>
+  </footer>
+</div>
+<div id="linkbub" class="float"></div>
+<div id="findbar" class="float"></div>
+<div id="toast" role="status"></div>
+<div id="drop">Drop to open</div>
+<input id="pick-doc" type="file" accept=".docx,.html,.htm,.txt,.md,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/html,text/plain" hidden>
+<input id="pick-img" type="file" accept="image/*" multiple hidden>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
+<!--__LIBS__-->
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

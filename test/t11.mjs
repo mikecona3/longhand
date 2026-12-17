@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+import path from 'node:path';
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--disable-gpu'] });
+const page = await browser.newPage(); await page.setViewport({ width: 1366, height: 820 }); const errors = [];
+page.on('pageerror', e => errors.push('PAGEERROR ' + e.message)); page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) errors.push('CONSOLE ' + m.text()); });
+await page.evaluateOnNewDocument(() => { window.showSaveFilePicker = undefined; });
+await page.goto('file://' + path.resolve('dist/artifact/index.html'), { waitUntil: 'domcontentloaded' }); await page.waitForFunction('window.LH_READY === true', { timeout: 20000 }); await new Promise(r => setTimeout(r, 500));
+await page.click('#btn-save'); await new Promise(r => setTimeout(r, 500));
+console.log(JSON.stringify(await page.evaluate(() => ({ libs: [!!window.docx, !!window.JSZip], toast: document.querySelector('#toast').textContent, pages: document.querySelectorAll('.pg').length }))), errors.join('|') || 'no errors');
+await page.screenshot({ path: 'test/shot11.png' });
+await browser.close();

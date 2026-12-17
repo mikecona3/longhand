@@ -1,0 +1,16 @@
+import { launch, wait } from './harness.mjs';
+const { browser, page, errors } = await launch();
+const ev = (fn, ...a) => page.evaluate(fn, ...a);
+await page.click('#menubar .menu-t'); await ev(() => [...document.querySelectorAll('.pop .mi')].find(b => b.textContent.startsWith('New')).click()); await wait(300);
+await page.click('#doc');
+await ev(() => { window.__log = []; document.addEventListener('selectionchange', () => { const s = getSelection(); window.__log.push([s.anchorNode && s.anchorNode.nodeName, s.anchorOffset, document.activeElement.id || document.activeElement.tagName]); }); });
+await page.keyboard.type('See ');
+await wait(100);
+console.log(JSON.stringify(await ev(() => window.__log)));
+await page.keyboard.down('Control'); await page.keyboard.press('k'); await page.keyboard.up('Control'); await wait(200);
+console.log(JSON.stringify(await ev(() => window.__log)));
+await page.type('#lk-text', 'the site'); await page.type('#lk-url', 'example.com/page');
+console.log(JSON.stringify(await ev(() => window.__log.slice(-6))));
+await page.keyboard.press('Enter'); await wait(200);
+console.log(await ev(() => document.querySelector('#doc').innerHTML));
+await browser.close();
